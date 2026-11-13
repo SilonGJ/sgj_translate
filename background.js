@@ -16,7 +16,7 @@ async function run() {
   const r = sel.getRangeAt(0).getBoundingClientRect();
   const port = chrome.runtime.connect({ name: 'stream' });
   const h = document.createElement('div');
-  h.style.cssText = `all:initial;position:fixed;left:${Math.min(r.left, innerWidth - 340)}px;top:${r.bottom + 8}px;z-index:2147483647`;
+  h.style.cssText = `all:initial;position:fixed;left:0;top:0;z-index:2147483647`;
   const root = h.attachShadow({ mode: 'open' });
   const [bg, fg, bd] = matchMedia('(prefers-color-scheme:dark)').matches
     ? ['#2d2d2d', '#eee', '#555'] : ['#fff', '#000', '#ccc'];
@@ -51,6 +51,11 @@ async function run() {
   port.onMessage.addListener(m => m.type === 'chunk' ? span.textContent += m.text : port.disconnect());
   port.postMessage({ text });
   document.body.appendChild(h);
+
+  const gap = 8;
+  const { width, height } = box.getBoundingClientRect();
+  h.style.left = Math.max(gap, Math.min(r.left, innerWidth - width - gap)) + 'px';
+  h.style.top = Math.max(gap, Math.min(r.bottom + gap, innerHeight - height - gap)) + 'px';
 }
 
 chrome.runtime.onConnect.addListener(port => {
