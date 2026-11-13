@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "SGJ Translate",
+  "version": "1.1",
+  "permissions": ["contextMenus", "activeTab", "scripting", "declarativeNetRequest"],
+  "host_permissions": ["https://index-translate.bilibili.com/*"],
+  "background": { "service_worker": "background.js" },
+  "icons": { "16": "icon.png" },
+  "action": {},
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "r", "enabled": true, "path": "rules.json" }]
+  }
+}
